@@ -502,11 +502,11 @@ Singleton {
     function formatMemoryUsage(memoryKB) {
         const mem = memoryKB || 0;
         if (mem < 1024) {
-            return mem.toFixed(0) + " KB";
+            return mem.toFixed(0) + " KiB";
         } else if (mem < 1024 * 1024) {
-            return (mem / 1024).toFixed(1) + " MB";
+            return (mem / 1024).toFixed(1) + " MiB";
         } else {
-            return (mem / (1024 * 1024)).toFixed(1) + " GB";
+            return (mem / (1024 * 1024)).toFixed(1) + " GiB";
         }
     }
 
@@ -516,9 +516,9 @@ Singleton {
             return "--";
         }
         if (mem < 1024 * 1024) {
-            return (mem / 1024).toFixed(0) + " MB";
+            return (mem / 1024).toFixed(0) + " MiB";
         } else {
-            return (mem / (1024 * 1024)).toFixed(1) + " GB";
+            return (mem / (1024 * 1024)).toFixed(1) + " GiB";
         }
     }
 

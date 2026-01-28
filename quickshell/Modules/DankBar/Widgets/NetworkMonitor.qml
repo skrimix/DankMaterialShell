@@ -13,11 +13,11 @@ BasePill {
         if (bytesPerSec < 1024) {
             return bytesPerSec.toFixed(0) + " B/s"
         } else if (bytesPerSec < 1024 * 1024) {
-            return (bytesPerSec / 1024).toFixed(1) + " KB/s"
+            return (bytesPerSec / 1024).toFixed(1) + " KiB/s"
         } else if (bytesPerSec < 1024 * 1024 * 1024) {
-            return (bytesPerSec / (1024 * 1024)).toFixed(1) + " MB/s"
+            return (bytesPerSec / (1024 * 1024)).toFixed(1) + " MiB/s"
         } else {
-            return (bytesPerSec / (1024 * 1024 * 1024)).toFixed(1) + " GB/s"
+            return (bytesPerSec / (1024 * 1024 * 1024)).toFixed(1) + " GiB/s"
         }
     }
 
@@ -50,8 +50,8 @@ BasePill {
                     text: {
                         const rate = DgopService.networkRxRate
                         if (rate < 1024) return rate.toFixed(0)
-                        if (rate < 1024 * 1024) return (rate / 1024).toFixed(0) + "K"
-                        return (rate / (1024 * 1024)).toFixed(0) + "M"
+                        if (rate < 1024 * 1024) return (rate / 1024).toFixed(0) + "Ki"
+                        return (rate / (1024 * 1024)).toFixed(0) + "Mi"
                     }
                     font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale)
                     color: Theme.info
@@ -62,8 +62,8 @@ BasePill {
                     text: {
                         const rate = DgopService.networkTxRate
                         if (rate < 1024) return rate.toFixed(0)
-                        if (rate < 1024 * 1024) return (rate / 1024).toFixed(0) + "K"
-                        return (rate / (1024 * 1024)).toFixed(0) + "M"
+                        if (rate < 1024 * 1024) return (rate / 1024).toFixed(0) + "Ki"
+                        return (rate / (1024 * 1024)).toFixed(0) + "Mi"
                     }
                     font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale)
                     color: Theme.error

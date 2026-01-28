@@ -65,10 +65,10 @@ FloatingWindow {
         if (bytes < 1024)
             return bytes.toFixed(0) + " B/s";
         if (bytes < 1024 * 1024)
-            return (bytes / 1024).toFixed(1) + " KB/s";
+            return (bytes / 1024).toFixed(1) + " KiB/s";
         if (bytes < 1024 * 1024 * 1024)
-            return (bytes / (1024 * 1024)).toFixed(1) + " MB/s";
-        return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB/s";
+            return (bytes / (1024 * 1024)).toFixed(1) + " MiB/s";
+        return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GiB/s";
     }
 
     function nextTab() {

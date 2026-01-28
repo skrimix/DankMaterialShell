@@ -277,7 +277,7 @@ PluginComponent {
                                         Layout.fillWidth: true
 
                                         StyledText {
-                                            text: "[" + modelData.id + "] " + modelData.state + " (" + (modelData.size / 1024) + "kb)"
+                                            text: "[" + modelData.id + "] " + modelData.state + " (" + (modelData.size / 1024) + " KiB)"
                                             font.pixelSize: Theme.fontSizeMedium
                                             color: Theme.surfaceText
                                             elide: Text.ElideRight

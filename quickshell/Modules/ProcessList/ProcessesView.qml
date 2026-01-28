@@ -248,7 +248,7 @@ Item {
                 }
 
                 SortableHeader {
-                    Layout.preferredWidth: 100
+                    Layout.preferredWidth: 85
                     text: "CPU"
                     sortKey: "cpu"
                     currentSort: DgopService.currentSort
@@ -257,7 +257,7 @@ Item {
                 }
 
                 SortableHeader {
-                    Layout.preferredWidth: 100
+                    Layout.preferredWidth: 110
                     text: I18n.tr("Memory")
                     sortKey: "memory"
                     currentSort: DgopService.currentSort
@@ -541,12 +541,12 @@ Item {
                     }
 
                     Item {
-                        Layout.preferredWidth: 100
+                        Layout.preferredWidth: 85
                         height: parent.height
 
                         Rectangle {
                             anchors.centerIn: parent
-                            width: 70
+                            width: 60
                             height: 24
                             radius: Theme.cornerRadius
                             color: {
@@ -575,12 +575,12 @@ Item {
                     }
 
                     Item {
-                        Layout.preferredWidth: 100
+                        Layout.preferredWidth: 110
                         height: parent.height
 
                         Rectangle {
                             anchors.centerIn: parent
-                            width: 70
+                            width: 80
                             height: 24
                             radius: Theme.cornerRadius
                             color: {

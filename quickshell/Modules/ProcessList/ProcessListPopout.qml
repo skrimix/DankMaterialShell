@@ -168,10 +168,10 @@ DankPopout {
                     function compactMem(kb) {
                         if (kb < 1024 * 1024) {
                             const mb = kb / 1024;
-                            return mb >= 100 ? mb.toFixed(0) + " MB" : mb.toFixed(1) + " MB";
+                            return mb >= 100 ? mb.toFixed(0) + " MiB" : mb.toFixed(1) + " MiB";
                         }
                         const gb = kb / (1024 * 1024);
-                        return gb >= 10 ? gb.toFixed(0) + " GB" : gb.toFixed(1) + " GB";
+                        return gb >= 10 ? gb.toFixed(0) + " GiB" : gb.toFixed(1) + " GiB";
                     }
 
                     readonly property real gaugeSize: Theme.fontSizeMedium * 6.5

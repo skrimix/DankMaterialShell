@@ -11,10 +11,10 @@ Item {
         if (bytesPerSec < 1024)
             return bytesPerSec.toFixed(0) + " B/s";
         if (bytesPerSec < 1024 * 1024)
-            return (bytesPerSec / 1024).toFixed(1) + " KB/s";
+            return (bytesPerSec / 1024).toFixed(1) + " KiB/s";
         if (bytesPerSec < 1024 * 1024 * 1024)
-            return (bytesPerSec / (1024 * 1024)).toFixed(1) + " MB/s";
-        return (bytesPerSec / (1024 * 1024 * 1024)).toFixed(2) + " GB/s";
+            return (bytesPerSec / (1024 * 1024)).toFixed(1) + " MiB/s";
+        return (bytesPerSec / (1024 * 1024 * 1024)).toFixed(2) + " GiB/s";
     }
 
     Component.onCompleted: {

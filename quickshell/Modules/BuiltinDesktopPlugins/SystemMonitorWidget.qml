@@ -185,18 +185,18 @@ Item {
         if (bytes < 1024)
             return bytes.toFixed(0) + "B";
         if (bytes < 1024 * 1024)
-            return (bytes / 1024).toFixed(0) + "K";
+            return (bytes / 1024).toFixed(0) + "Ki";
         if (bytes < 1024 * 1024 * 1024)
-            return (bytes / (1024 * 1024)).toFixed(1) + "M";
-        return (bytes / (1024 * 1024 * 1024)).toFixed(1) + "G";
+            return (bytes / (1024 * 1024)).toFixed(1) + "Mi";
+        return (bytes / (1024 * 1024 * 1024)).toFixed(1) + "Gi";
     }
 
     function formatMemKB(kb) {
         if (kb < 1024)
-            return kb.toFixed(0) + "K";
+            return kb.toFixed(0) + "Ki";
         if (kb < 1024 * 1024)
-            return (kb / 1024).toFixed(0) + "M";
-        return (kb / (1024 * 1024)).toFixed(1) + "G";
+            return (kb / 1024).toFixed(0) + "Mi";
+        return (kb / (1024 * 1024)).toFixed(1) + "Gi";
     }
 
     function addToHistory(arr, val) {
