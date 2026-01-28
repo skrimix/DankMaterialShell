@@ -12,6 +12,29 @@ Singleton {
     signal popoutOpening
     signal popoutChanged
 
+    function isPopoutValid(popout) {
+        if (!popout)
+            return false;
+        try {
+            return typeof popout.close === 'function' || popout.dashVisible !== undefined || popout.notificationHistoryVisible !== undefined;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function closePopout(popout) {
+        if (!isPopoutValid(popout))
+            return false;
+        if (popout.dashVisible !== undefined) {
+            popout.dashVisible = false;
+        } else if (popout.notificationHistoryVisible !== undefined) {
+            popout.notificationHistoryVisible = false;
+        } else {
+            popout.close();
+        }
+        return true;
+    }
+
     function showPopout(popout) {
         if (!popout || !popout.screen)
             return;
@@ -23,13 +46,8 @@ Singleton {
             const otherPopout = currentPopoutsByScreen[otherScreenName];
             if (!otherPopout || otherPopout === popout)
                 continue;
-            if (otherPopout.dashVisible !== undefined) {
-                otherPopout.dashVisible = false;
-            } else if (otherPopout.notificationHistoryVisible !== undefined) {
-                otherPopout.notificationHistoryVisible = false;
-            } else {
-                otherPopout.close();
-            }
+            if (!closePopout(otherPopout))
+                currentPopoutsByScreen[otherScreenName] = null;
         }
 
         currentPopoutsByScreen[screenName] = popout;
@@ -38,7 +56,7 @@ Singleton {
     }
 
     function hidePopout(popout) {
-        if (!popout || !popout.screen)
+        if (!isPopoutValid(popout) || !popout.screen)
             return;
         const screenName = popout.screen.name;
         if (currentPopoutsByScreen[screenName] === popout) {
@@ -53,13 +71,7 @@ Singleton {
             const popout = currentPopoutsByScreen[screenName];
             if (!popout)
                 continue;
-            if (popout.dashVisible !== undefined) {
-                popout.dashVisible = false;
-            } else if (popout.notificationHistoryVisible !== undefined) {
-                popout.notificationHistoryVisible = false;
-            } else {
-                popout.close();
-            }
+            closePopout(popout);
         }
         currentPopoutsByScreen = {};
     }
@@ -67,7 +79,13 @@ Singleton {
     function getActivePopout(screen) {
         if (!screen)
             return null;
-        return currentPopoutsByScreen[screen.name] || null;
+        const popout = currentPopoutsByScreen[screen.name];
+        if (popout && !isPopoutValid(popout)) {
+            currentPopoutsByScreen[screen.name] = null;
+            currentPopoutTriggers[screen.name] = null;
+            return null;
+        }
+        return popout || null;
     }
 
     function requestPopout(popout, tabIndex, triggerSource) {
@@ -97,22 +115,14 @@ Singleton {
                 continue;
             }
 
-            if (otherPopout.dashVisible !== undefined) {
-                otherPopout.dashVisible = false;
-            } else if (otherPopout.notificationHistoryVisible !== undefined) {
-                otherPopout.notificationHistoryVisible = false;
-            } else {
-                otherPopout.close();
-            }
+            if (!closePopout(otherPopout))
+                currentPopoutsByScreen[otherScreenName] = null;
         }
 
         if (currentPopout && currentPopout !== popout) {
-            if (currentPopout.dashVisible !== undefined) {
-                currentPopout.dashVisible = false;
-            } else if (currentPopout.notificationHistoryVisible !== undefined) {
-                currentPopout.notificationHistoryVisible = false;
-            } else {
-                currentPopout.close();
+            if (!closePopout(currentPopout)) {
+                currentPopoutsByScreen[screenName] = null;
+                currentPopoutTriggers[screenName] = null;
             }
         }
 
